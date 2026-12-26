@@ -1,0 +1,131 @@
+/* Galvanised grey and cobalt lettering, from the tailboard of their truck. */
+:root {
+  --galv: #cbd0d5;
+  --galv-light: #dfe3e6;
+  --cobalt: #0f2c9e;
+  --ink: #141b2e;
+  --gap: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.55 "Libre Franklin", Arial, sans-serif; color: var(--ink); background: var(--galv); padding-bottom: 56px; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+h2, .name, .big { font-family: Anton, Impact, sans-serif; font-weight: 400; color: var(--cobalt); }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+/* Sits above the tall name below, which would block clicks on the link */
+.preview { position: relative; background: var(--ink); color: #fff; font-size: .8125rem; padding: 8px 16px; }
+.preview a { color: #fff; }
+.preview a:focus-visible { outline-color: #fff; }
+
+/* Tailboard */
+.tailboard { padding: 14px 16px 22px; color: var(--cobalt); font-weight: 700; }
+.name { display: block; text-transform: uppercase; font-size: calc((100vw - 32px) / 5.32); line-height: 1.08; }
+.what { display: block; font: 700 1.25rem/1.3 "Libre Franklin", Arial, sans-serif; margin-top: 14px; color: var(--ink); }
+.tailboard p { margin-top: 8px; }
+.sign i { font-style: normal; padding: 0 .2em; }
+.call a { font-weight: 700; display: inline-block; padding: 4px 0; }
+
+.loads { display: grid; gap: var(--gap); }
+.loads figure:last-child { order: -1; }
+.loads figcaption { padding: 8px 16px 6px; }
+
+.types { display: flex; flex-wrap: wrap; gap: 0 22px; padding: 18px 16px 0; }
+.types a { padding: 6px 0; font-weight: 700; }
+
+/* Photo groups. Each has its own arrangement on wide screens. */
+.group { display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr; padding-top: 60px; scroll-margin-top: -20px; }
+.words { grid-column: 1 / -1; padding: 0 16px 16px; }
+h2 { font-size: clamp(2.6rem, 12vw, 5rem); line-height: 1.08; text-wrap: balance; }
+.words > p { margin-top: 12px; max-width: 34rem; }
+blockquote { margin-top: 20px; max-width: 34rem; }
+blockquote footer, .who { font-size: .9375rem; margin-top: 4px; }
+blockquote footer { color: #38425a; }
+.group img { height: 100%; object-fit: cover; }
+.gates .a, .planters .a, .planters .b, .doors .a, .tables .a, .garden .a { grid-column: 1 / -1; }
+.gates .d, .doors .b, .tables .b, .garden .b { grid-column: 1 / -1; }
+
+.one-offs { background: var(--cobalt); color: #fff; margin-top: 72px; padding: 48px 16px 28px; }
+.one-offs h2 { color: #fff; }
+.cols { margin-top: 24px; columns: 21rem 3; column-gap: 44px; }
+article { break-inside: avoid; padding-bottom: 28px; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+article p { margin-top: 6px; }
+
+.contact { background: var(--galv-light); padding: 48px 16px; display: grid; gap: 36px; }
+.contact .ask > p { margin-top: 12px; }
+.big { display: inline-block; font-size: clamp(3rem, 15.500vw, 7.5rem); line-height: 1.1; margin-top: 10px; text-decoration: none; }
+.big:hover { text-decoration: underline; text-decoration-thickness: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.links a, .place a { display: inline-block; padding: 4px 0; }
+.place { scroll-margin-top: 16px; }
+.place p + p { margin-top: 16px; }
+.place iframe { border: 0; width: 100%; height: 300px; margin-top: 24px; display: block; }
+
+.bar { position: fixed; inset: auto 0 0; display: flex; gap: 2px; background: #fff; border-top: 2px solid #fff; }
+.bar a { flex: 1; background: var(--cobalt); color: #fff; font-weight: 700; text-align: center; text-decoration: none; padding: 14px 8px; }
+.bar a:first-child { flex: 2.2; }
+.bar a:focus-visible { outline-color: #fff; outline-offset: -6px; }
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .tables .a, .tables .b, .garden .a, .garden .b { grid-column: auto; }
+}
+@media (min-width: 900px) {
+  :root { --gap: 10px; }
+  body { padding-bottom: 0; font-size: 1.125rem; }
+  .bar { display: none; }
+  .preview, .tailboard, .types { padding-left: 28px; padding-right: 28px; }
+  .tailboard { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 40px; padding-top: 10px; padding-bottom: 20px; }
+  .tailboard h1 { width: 100%; }
+  .name { font-size: calc((100vw - 56px) / 7.8); line-height: 1.1; white-space: nowrap; }
+  .what { font-size: 1.75rem; margin-top: 6px; }
+  .tailboard p { font-size: 1.25rem; }
+  .call { margin-left: auto; }
+
+  .loads { grid-template-columns: 1300fr 2376fr; }
+  .loads figure:last-child { order: 0; }
+  .loads figcaption { padding: 10px 28px 0 0; text-align: right; }
+  .types { padding-top: 22px; font-size: 1.25rem; gap: 0 32px; }
+
+  h2 { font-size: min(5rem, 5.55vw); }
+  .group { grid-template-columns: repeat(12, 1fr); padding-top: 96px; }
+  .words { padding: 0 28px; }
+  .group img { min-height: 0; }
+
+  .handrails .words { grid-column: 1 / 5; align-self: end; padding-bottom: 6px; }
+  .handrails .a { grid-column: 5 / 10; }
+  .handrails .b { grid-column: 10 / 13; }
+
+  .gates .a { grid-area: 1 / 1 / 2 / 8; aspect-ratio: 1200 / 974; }
+  .gates .words { grid-area: 1 / 8 / 2 / 13; align-self: center; }
+  .gates .b { grid-area: 2 / 1 / 3 / 5; }
+  .gates .c { grid-area: 2 / 5 / 3 / 9; }
+  .gates .d { grid-area: 2 / 9 / 3 / 13; }
+
+  .planters { grid-template-columns: 1517fr 1322fr; }
+  .planters .words { display: flex; align-items: baseline; gap: 36px; padding-bottom: 14px; }
+  .planters .words > p { max-width: none; }
+  .planters .a, .planters .b { grid-column: auto; }
+
+  .doors .a { grid-area: 1 / 1 / 3 / 6; object-position: 100% 0; }
+  .doors .words { grid-area: 1 / 6 / 2 / 13; padding-bottom: 28px; align-self: end; }
+  .doors .b { grid-area: 2 / 6 / 3 / 13; aspect-ratio: 8 / 7; }
+
+  .tables .words { grid-area: 1 / 9 / 2 / 13; }
+  .tables .a { grid-area: 1 / 1 / 2 / 6; }
+  .tables .b { grid-area: 1 / 6 / 2 / 9; }
+
+  .garden .words { grid-area: 1 / 1 / 2 / 4; align-self: end; padding-right: 10px; }
+  .garden .b { grid-area: 1 / 4 / 2 / 8; }
+  .garden .a { grid-area: 1 / 8 / 2 / 13; }
+
+  .one-offs { margin-top: 110px; padding: 72px 28px 48px; }
+  .cols { margin-top: 32px; }
+  .contact { grid-template-columns: 7fr 5fr; gap: 56px; padding: 80px 28px; }
+}
+@media (min-width: 1700px) {
+  .loads, .group, .types, .contact { max-width: 1700px; margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
