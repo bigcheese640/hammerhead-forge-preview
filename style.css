@@ -8,7 +8,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-bottom: 72px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 400 1.0625rem/1.55 "Libre Franklin", Arial, sans-serif; color: var(--ink); background: var(--galv); padding-bottom: 56px; }
+body { margin: 0; font: 400 1.0625rem/1.55 "Libre Franklin", Arial, sans-serif; color: var(--ink); background: var(--galv); }
 img { display: block; width: 100%; height: auto; }
 h1, h2, h3, p, figure, blockquote { margin: 0; }
 h2, .name, .big { font-family: Anton, Impact, sans-serif; font-weight: 400; color: var(--cobalt); }
@@ -54,7 +54,7 @@ article { break-inside: avoid; padding-bottom: 28px; }
 h3 { font-size: 1.25rem; line-height: 1.3; }
 article p { margin-top: 6px; }
 
-.contact { background: var(--galv-light); padding: 48px 16px; display: grid; gap: 36px; }
+.contact { background: var(--galv-light); padding: 48px 16px 78px; display: grid; gap: 36px; }
 .contact .ask > p { margin-top: 12px; }
 .big { display: inline-block; font-size: clamp(3rem, 15.500vw, 7.5rem); line-height: 1.1; margin-top: 10px; text-decoration: none; }
 .big:hover { text-decoration: underline; text-decoration-thickness: 6px; }
@@ -64,9 +64,9 @@ article p { margin-top: 6px; }
 .place p + p { margin-top: 16px; }
 .place iframe { border: 0; width: 100%; height: 300px; margin-top: 24px; display: block; }
 
-.bar { position: fixed; inset: auto 0 0; display: flex; gap: 2px; background: #fff; border-top: 2px solid #fff; }
-.bar a { flex: 1; background: var(--cobalt); color: #fff; font-weight: 700; text-align: center; text-decoration: none; padding: 14px 8px; }
-.bar a:first-child { flex: 2.2; }
+/* Off the bottom edge: iPhone Safari spreads a full-width bar's colour down behind its address pill */
+.bar { position: fixed; inset: auto 0 10px; width: max-content; margin: 0 auto; display: flex; gap: 6px; }
+.bar a { background: var(--cobalt); color: #fff; border: 2px solid #fff; font-size: 1rem; font-weight: 700; line-height: 24px; text-decoration: none; padding: 8px 12px; }
 .bar a:focus-visible { outline-color: #fff; outline-offset: -6px; }
 
 @media (min-width: 640px) and (max-width: 899px) {
@@ -74,7 +74,7 @@ article p { margin-top: 6px; }
 }
 @media (min-width: 900px) {
   :root { --gap: 10px; }
-  body { padding-bottom: 0; font-size: 1.125rem; }
+  body { font-size: 1.125rem; }
   .bar { display: none; }
   .preview, .tailboard, .types { padding-left: 28px; padding-right: 28px; }
   .tailboard { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 40px; padding-top: 10px; padding-bottom: 20px; }
